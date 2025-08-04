@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Likuna Swain - Personal Portfolio</title>
+    <link rel="shortcut icon" href="https://placehold.co/32x32/1e88e5/ffffff?text=LS" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        :root {
+            /* Light Theme */
+            --light-bg: #fcfcfc;
+            --light-surface: #fff;
+            --light-primary-text: #383838;
+            --light-secondary-text: #777;
+            --light-accent: #c9b458;
+            --light-border: #e0e0e0;
+            --light-sidebar-bg: linear-gradient(to bottom right, hsl(204, 97%, 62%) 0%, hsl(179, 83%, 43%) 100%);
+            --light-service-bg: #f5f5f5;
+            --light-progress-bg: #e0e0e0;
+
+            /* Dark Theme */
+            --dark-bg: #121212;
+            --dark-surface: #1e1e1e;
+            --dark-primary-text: #f9f9f9;
+            --dark-secondary-text: #a5a5a5;
+            --dark-accent: #f2c94c;
+            --dark-border: #454545;
+            --dark-sidebar-bg: #242424;
+            --dark-service-bg: #242424;
+            --dark-progress-bg: #454545;
+
+            /* General */
+            --gradient-1: linear-gradient(to bottom right, hsl(179, 83%, 63%), hsl(204, 97%, 62%));
+            --ff-poppins: 'Poppins', sans-serif;
+            --transition-1: 0.25s ease;
+            --transition-2: 0.5s ease-in-out;
+            --shadow-1: 0 5px 20px 0 hsla(214, 53%, 22%, 0.1);
+        }
+
+        html[data-theme='light'] {
+            --bg-color: var(--light-bg);
+            --surface-color: var(--light-surface);
+            --primary-text-color: var(--light-primary-text);
+            --secondary-text-color: var(--light-secondary-text);
+            --accent-color: var(--light-accent);
+            --border-color: var(--light-border);
+            --sidebar-bg-color: var(--light-sidebar-bg);
+            --service-bg-color: var(--light-service-bg);
+            --progress-bg-color: var(--light-progress-bg);
+        }
+
+        html[data-theme='dark'] {
+            --bg-color: var(--dark-bg);
+            --surface-color: var(--dark-surface);
+            --primary-text-color: var(--dark-primary-text);
+            --secondary-text-color: var(--dark-secondary-text);
+            --accent-color: var(--dark-accent);
+            --border-color: var(--dark-border);
+            --sidebar-bg-color: var(--dark-sidebar-bg);
+            --service-bg-color: var(--dark-service-bg);
+            --progress-bg-color: var(--dark-progress-bg);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--secondary-text-color);
+            font-family: var(--ff-poppins);
+            transition: background-color var(--transition-1), color var(--transition-1);
+        }
+
+        .sidebar {
+            background: var(--sidebar-bg-color);
+            max-height: 100%;
+            overflow: auto;
+        }
+
+        .sidebar.active .sidebar-info {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar.active .info_more-btn span {
+            transform: rotate(0.5turn);
+        }
+
+        .sidebar-info_more {
+            opacity: 0;
+            visibility: hidden;
+            max-height: 0;
+            transition: var(--transition-2);
+        }
+
+        .sidebar.active .sidebar-info_more {
+            opacity: 1;
+            visibility: visible;
+            max-height: 400px;
+        }
+
+        .article {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-1);
+            z-index: 1;
+            display: none;
+        }
+
+        .article.active {
+            display: block;
+            animation: fade 0.5s ease-in-out;
+        }
+
+        @keyframes fade {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .navbar-link.active {
+            color: var(--accent-color);
+        }
+
+        .skill-progress-fill {
+            background: var(--gradient-1);
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .theme-switch {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="flex flex-col md:flex-row m-0 md:m-4 lg:m-8">
+        <!-- Sidebar -->
+        <aside class="sidebar w-full md:w-1/4 lg:w-1/5 p-6 rounded-2xl text-white relative" data-sidebar>
+            <div class="sidebar-info text-center pb-4">
+                <figure
+                    class="avatar-box w-32 h-32 mx-auto rounded-3xl overflow-hidden bg-gradient-to-br from-teal-200 to-blue-300 p-1">
+                    <img src="https://placehold.co/128x128/ffffff/333333?text=LS" alt="Likuna Swain" width="128"
+                        class="w-full h-full object-cover rounded-2xl">
+                </figure>
+                <div class="info-content mt-4">
+                    <h1 class="name text-2xl font-semibold" title="Likuna Swain">Likuna Swain</h1>
+                    <p class="title bg-white/20 text-sm font-light py-1 px-3 rounded-lg inline-block mt-2">Software
+                        Developer</p>
+                </div>
+                <button class="info_more-btn mt-4 w-full flex items-center justify-center text-sm" data-sidebar-btn>
+                    <span>Show Contacts</span>
+                    <ion-icon name="chevron-down" class="ml-2"></ion-icon>
+                </button>
+            </div>
+            <div class="sidebar-info_more">
+                <div class="separator h-px bg-white/30 my-4"></div>
+                <ul class="contacts-list space-y-4">
+                    <li class="contact-item flex items-center">
+                        <div class="icon-box text-xl mr-4"><ion-icon name="mail-outline"></ion-icon></div>
+                        <div class="contact-info">
+                            <p class="contact-title text-xs uppercase text-white/70">Email</p>
+                            <a href="mailto:likunaswain2@gmail.com"
+                                class="contact-link text-sm break-all">likunaswain2@gmail.com</a>
+                        </div>
+                    </li>
+                    <li class="contact-item flex items-center">
+                        <div class="icon-box text-xl mr-4"><ion-icon name="phone-portrait-outline"></ion-icon></div>
+                        <div class="contact-info">
+                            <p class="contact-title text-xs uppercase text-white/70">Phone</p>
+                            <a href="tel:+917853025551" class="contact-link text-sm">+91 78530 25551</a>
+                        </div>
+                    </li>
+                    <li class="contact-item flex items-center">
+                        <div class="icon-box text-xl mr-4"><ion-icon name="location-outline"></ion-icon></div>
+                        <div class="contact-info">
+                            <p class="contact-title text-xs uppercase text-white/70">Location</p>
+                            <address class="text-sm not-italic">Bhubaneswar, Odisha, India</address>
+                        </div>
+                    </li>
+                    <li class="contact-item flex items-center">
+                        <div class="icon-box text-xl mr-4"><ion-icon name="document-text-outline"></ion-icon></div>
+                        <div class="contact-info">
+                            <p class="contact-title text-xs uppercase text-white/70">Resume</p>
+                            <a href="./Likuna Swain Resume.pdf" download="Likuna-Swain-Resume.pdf"
+                                class="contact-link text-sm">Download CV</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="separator h-px bg-white/30 my-4"></div>
+                <ul class="social-list flex justify-center space-x-4">
+                    <li class="social-item"><a href="https://www.linkedin.com/in/likuna-swain-b25208346" target="_blank"
+                            class="social-link text-2xl"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+                    <li class="social-item"><a href="https://github.com/Likuna06" target="_blank"
+                            class="social-link text-2xl"><ion-icon name="logo-github"></ion-icon></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content w-full md:w-3/4 lg:w-4/5 md:pl-6 mt-6 md:mt-0">
+            <nav class="navbar mb-6 flex justify-between items-center">
+                <ul
+                    class="navbar-list flex justify-start md:justify-start bg-[var(--surface-color)] border border-[var(--border-color)] p-2 rounded-2xl shadow-md space-x-1 md:space-x-2">
+                    <li class="navbar-item"><button
+                            class="navbar-link text-[var(--secondary-text-color)] text-sm md:text-base font-medium px-2 md:px-3 py-1 rounded-lg transition-colors duration-300 active"
+                            data-nav-link="About">About</button></li>
+                    <li class="navbar-item"><button
+                            class="navbar-link text-[var(--secondary-text-color)] text-sm md:text-base font-medium px-2 md:px-3 py-1 rounded-lg transition-colors duration-300"
+                            data-nav-link="Resume">Resume</button></li>
+                    <li class="navbar-item"><button
+                            class="navbar-link text-[var(--secondary-text-color)] text-sm md:text-base font-medium px-2 md:px-3 py-1 rounded-lg transition-colors duration-300"
+                            data-nav-link="Projects">Projects</button></li>
+                    <li class="navbar-item"><button
+                            class="navbar-link text-[var(--secondary-text-color)] text-sm md:text-base font-medium px-2 md:px-3 py-1 rounded-lg transition-colors duration-300"
+                            data-nav-link="Contact">Contact</button></li>
+                </ul>
+                <button id="theme-toggle" class="theme-switch p-2 rounded-lg text-xl text-[var(--primary-text-color)]">
+                    <ion-icon name="sunny-outline" id="theme-icon-light"></ion-icon>
+                    <ion-icon name="moon-outline" id="theme-icon-dark" class="hidden"></ion-icon>
+                </button>
+            </nav>
+
+            <!-- About Page -->
+            <article class="about active" data-page="About">
+                <header>
+                    <h2
+                        class="text-3xl font-bold text-[var(--primary-text-color)] mb-6 border-b-4 border-[var(--accent-color)] inline-block pb-1">
+                        About Me</h2>
+                </header>
+                <section class="about-text text-[var(--secondary-text-color)] space-y-4">
+                    <p>I am a passionate and driven Computer Science student at C. V. Raman Global University, with a
+                        strong foundation in programming and software development. My journey in tech is fueled by a
+                        deep curiosity for AI and Machine Learning.</p>
+                    <p>My approach to software development is centered on creating functional, user-friendly, and
+                        engaging applications. I
+                        thrive on solving complex problems and building efficient, scalable solutions. My goal is to
+                        leverage my skills to
+                        contribute to innovative projects that make a real-world impact.</p>
+                </section>
+                <section class="service mt-12">
+                    <h3 class="text-2xl font-semibold text-[var(--primary-text-color)] mb-6">What I'm Doing</h3>
+                    <ul class="service-list grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <li
+                            class="service-item flex items-start p-6 bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)]">
+                            <div class="service-icon-box mr-4"><img
+                                    src="https://img.icons8.com/color/48/000000/web-design.png"
+                                    alt="Web development icon" width="40"></div>
+                            <div class="service-content-box">
+                                <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">Web Development</h4>
+                                <p class="text-sm text-[var(--secondary-text-color)]">High-quality development of sites
+                                    using React, Node.js, and Flask.</p>
+                            </div>
+                        </li>
+                        <li
+                            class="service-item flex items-start p-6 bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)]">
+                            <div class="service-icon-box mr-4"><img
+                                    src="https://img.icons8.com/color/48/000000/artificial-intelligence.png"
+                                    alt="AI/ML icon" width="40"></div>
+                            <div class="service-content-box">
+                                <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">AI & Machine Learning
+                                </h4>
+                                <p class="text-sm text-[var(--secondary-text-color)]">Developing intelligent
+                                    applications and models with TensorFlow and Scikit-Learn.</p>
+                            </div>
+                        </li>
+                        <li
+                            class="service-item flex items-start p-6 bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)]">
+                            <div class="service-icon-box mr-4"><img
+                                    src="https://img.icons8.com/color/48/000000/code.png" alt="Programming icon"
+                                    width="40"></div>
+                            <div class="service-content-box">
+                                <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">Programming</h4>
+                                <p class="text-sm text-[var(--secondary-text-color)]">Proficient in C, Java, and Python
+                                    for robust problem-solving.</p>
+                            </div>
+                        </li>
+                        <li
+                            class="service-item flex items-start p-6 bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)]">
+                            <div class="service-icon-box mr-4"><img
+                                    src="https://img.icons8.com/color/48/000000/database.png" alt="Database icon"
+                                    width="40"></div>
+                            <div class="service-content-box">
+                                <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">Database Management
+                                </h4>
+                                <p class="text-sm text-[var(--secondary-text-color)]">Experienced with MySQL for data
+                                    storage and retrieval.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </article>
+
+            <!-- Resume Page -->
+            <article class="resume" data-page="Resume">
+                <header>
+                    <h2
+                        class="text-3xl font-bold text-[var(--primary-text-color)] mb-6 border-b-4 border-[var(--accent-color)] inline-block pb-1">
+                        Resume</h2>
+                </header>
+                <section class="timeline mb-12">
+                    <div class="title-wrapper flex items-center mb-6">
+                        <div class="icon-box text-2xl mr-4 text-[var(--accent-color)]"><ion-icon
+                                name="book-outline"></ion-icon></div>
+                        <h3 class="text-2xl font-semibold text-[var(--primary-text-color)]">Education</h3>
+                    </div>
+                    <ol class="timeline-list relative border-l-2 border-[var(--border-color)] ml-2">
+                        <li class="timeline-item mb-10 ml-8">
+                            <span
+                                class="absolute flex items-center justify-center w-4 h-4 bg-[var(--accent-color)] rounded-full -left-2.5 top-1 ring-8 ring-[var(--surface-color)]"></span>
+                            <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">C.V. Raman Global
+                                University, Bhubaneswar</h4>
+                            <span class="text-sm text-[var(--secondary-text-color)]">2023 — 2027</span>
+                            <p class="timeline-text text-[var(--secondary-text-color)] mt-1">B.Tech in Computer Science
+                                and Engineering.</p>
+                        </li>
+                    </ol>
+                </section>
+                <section class="timeline mb-12">
+                    <div class="title-wrapper flex items-center mb-6">
+                        <div class="icon-box text-2xl mr-4 text-[var(--accent-color)]"><ion-icon
+                                name="briefcase-outline"></ion-icon></div>
+                        <h3 class="text-2xl font-semibold text-[var(--primary-text-color)]">Experience</h3>
+                    </div>
+                    <ol class="timeline-list relative border-l-2 border-[var(--border-color)] ml-2">
+                        <li class="timeline-item mb-10 ml-8">
+                            <span
+                                class="absolute flex items-center justify-center w-4 h-4 bg-[var(--accent-color)] rounded-full -left-2.5 top-1 ring-8 ring-[var(--surface-color)]"></span>
+                            <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">Machine Learning & AI
+                                Intern - Tamizhan Skills</h4>
+                            <span class="text-sm text-[var(--secondary-text-color)]">June 2024 — July 2025</span>
+                            <p class="timeline-text text-[var(--secondary-text-color)] mt-1">Developed NLP and stock
+                                forecasting models, and a CNN for handwritten digit recognition.</p>
+                        </li>
+                        <li class="timeline-item mb-10 ml-8">
+                            <span
+                                class="absolute flex items-center justify-center w-4 h-4 bg-[var(--accent-color)] rounded-full -left-2.5 top-1 ring-8 ring-[var(--surface-color)]"></span>
+                            <h4 class="text-lg font-semibold text-[var(--primary-text-color)]">Java Development Intern -
+                                Oasis Infobyte</h4>
+                            <span class="text-sm text-[var(--secondary-text-color)]">May 2025 — June 2025</span>
+                            <p class="timeline-text text-[var(--secondary-text-color)] mt-1">Created a Java Swing
+                                desktop app to manage train ticket bookings and passenger data using MySQL.</p>
+                        </li>
+                    </ol>
+                </section>
+                <section class="skill">
+                    <h3 class="text-2xl font-semibold text-[var(--primary-text-color)] mb-6">My Skills</h3>
+                    <ul
+                        class="skills-list p-6 bg-[var(--service-bg-color)] rounded-2xl shadow-sm space-y-4 border border-[var(--border-color)]">
+                        <li class="skills-item">
+                            <div class="title-wrapper flex justify-between mb-1">
+                                <h5 class="font-medium text-[var(--primary-text-color)]">Java & Python</h5><data
+                                    value="90">90%</data>
+                            </div>
+                            <div class="skill-progress-bg h-2 bg-[var(--progress-bg-color)] rounded-full">
+                                <div class="skill-progress-fill" data-progress="90"></div>
+                            </div>
+                        </li>
+                        <li class="skills-item">
+                            <div class="title-wrapper flex justify-between mb-1">
+                                <h5 class="font-medium text-[var(--primary-text-color)]">React & Node.js</h5><data
+                                    value="80">80%</data>
+                            </div>
+                            <div class="skill-progress-bg h-2 bg-[var(--progress-bg-color)] rounded-full">
+                                <div class="skill-progress-fill" data-progress="80"></div>
+                            </div>
+                        </li>
+                        <li class="skills-item">
+                            <div class="title-wrapper flex justify-between mb-1">
+                                <h5 class="font-medium text-[var(--primary-text-color)]">Flask & Machine Learning</h5>
+                                <data value="85">85%</data>
+                            </div>
+                            <div class="skill-progress-bg h-2 bg-[var(--progress-bg-color)] rounded-full">
+                                <div class="skill-progress-fill" data-progress="85"></div>
+                            </div>
+                        </li>
+                        <li class="skills-item">
+                            <div class="title-wrapper flex justify-between mb-1">
+                                <h5 class="font-medium text-[var(--primary-text-color)]">MySQL</h5><data
+                                    value="90">90%</data>
+                            </div>
+                            <div class="skill-progress-bg h-2 bg-[var(--progress-bg-color)] rounded-full">
+                                <div class="skill-progress-fill" data-progress="90"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </article>
+
+            <!-- Projects Page -->
+            <article class="projects" data-page="Projects">
+                <header>
+                    <h2
+                        class="text-3xl font-bold text-[var(--primary-text-color)] mb-6 border-b-4 border-[var(--accent-color)] inline-block pb-1">
+                        Projects</h2>
+                </header>
+                <section class="projects-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="project-item bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)] overflow-hidden">
+                        <figure class="project-img"><img
+                                src="./eye health.jpeg"
+                                alt="Eye Health Detection" class="w-full h-48 object-cover"></figure>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-[var(--primary-text-color)]">Eye Health Detection</h3>
+                            <p class="text-sm text-[var(--secondary-text-color)] mt-1">CNN model for detecting eye
+                                diseases from images.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="project-item bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)] overflow-hidden">
+                        <figure class="project-img"><img
+                                src="./e commerce.jpg"
+                                alt="E-Commerce Desktop App" class="w-full h-48 object-cover"></figure>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-[var(--primary-text-color)]">E-Commerce Desktop App
+                            </h3>
+                            <p class="text-sm text-[var(--secondary-text-color)] mt-1">Interactive shopping application
+                                using Java Swing.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="project-item bg-[var(--service-bg-color)] rounded-2xl shadow-sm border border-[var(--border-color)] overflow-hidden">
+                        <figure class="project-img"><img
+                                src="./train.jpg"
+                                alt="Train Reservation System" class="w-full h-48 object-cover"></figure>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-[var(--primary-text-color)]">Train Reservation System
+                            </h3>
+                            <p class="text-sm text-[var(--secondary-text-color)] mt-1">Ticket booking system with Java
+                                and MySQL.</p>
+                        </div>
+                    </div>
+                </section>
+            </article>
+
+            <!-- Contact Page -->
+            <article class="contact" data-page="Contact">
+                <header>
+                    <h2
+                        class="text-3xl font-bold text-[var(--primary-text-color)] mb-6 border-b-4 border-[var(--accent-color)] inline-block pb-1">
+                        Contact</h2>
+                </header>
+                <section class="mapbox mb-6 rounded-2xl overflow-hidden shadow-lg border border-[var(--border-color)]">
+                    <figure>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119743.40948957643!2d85.7536953972285!3d20.29513330363236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1909d2d5170aa5%3A0xfc580e2b68b33fa8!2sBhubaneswar%2C%2Odis!5e0!3m2!1sen!2sin!4v1665600052101!5m2!1sen!2sin"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </figure>
+                </section>
+                <section class="contact-form">
+                    <h3 class="text-2xl font-semibold text-[var(--primary-text-color)] mb-6">Contact Form</h3>
+                    <form action="https://formspree.io/f/xeozlvkj" method="POST" class="form" data-form>
+                        <div class="input-wrapper grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <input type="text" name="fullname"
+                                class="form-input w-full p-3 bg-[var(--service-bg-color)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-color)] text-[var(--primary-text-color)]"
+                                placeholder="Full name" required>
+                            <input type="email" name="email"
+                                class="form-input w-full p-3 bg-[var(--service-bg-color)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-color)] text-[var(--primary-text-color)]"
+                                placeholder="Email address" required>
+                        </div>
+                        <textarea name="message"
+                            class="form-input w-full p-3 bg-[var(--service-bg-color)] border border-[var(--border-color)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-color)] text-[var(--primary-text-color)]"
+                            placeholder="Your Message" rows="6" required></textarea>
+                        <button
+                            class="form-btn mt-6 flex items-center justify-center px-6 py-3 bg-[var(--accent-color)] text-black font-semibold rounded-lg shadow-md hover:bg-opacity-80 transition-colors duration-300"
+                            type="submit">
+                            <ion-icon name="paper-plane" class="mr-2"></ion-icon>
+                            <span>Send Message</span>
+                        </button>
+                    </form>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- 1. SELECT ELEMENTS ---
+            // Get all the elements we need to work with from the page
+            const sidebar = document.querySelector('[data-sidebar]');
+            const sidebarBtn = document.querySelector('[data-sidebar-btn]');
+            const navigationLinks = document.querySelectorAll('[data-nav-link]');
+            const contentPages = document.querySelectorAll('[data-page]');
+            const themeToggle = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('theme-icon-light');
+            const darkIcon = document.getElementById('theme-icon-dark');
+            const doc = document.documentElement;
+
+            // --- 2. DEFINE FUNCTIONS ---
+
+            // This function handles switching between pages (About, Resume, etc.)
+            const handlePageNavigation = (targetPageName) => {
+                // Loop through all content pages
+                contentPages.forEach(page => {
+                    // If this page is the one we want to show, add 'active' class. Otherwise, remove it.
+                    if (page.dataset.page === targetPageName) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+
+                // Loop through all navigation links
+                navigationLinks.forEach(navLink => {
+                    // If this link corresponds to the page we're showing, add 'active' class. Otherwise, remove it.
+                    if (navLink.dataset.navLink === targetPageName) {
+                        navLink.classList.add('active');
+                    } else {
+                        navLink.classList.remove('active');
+                    }
+                });
+
+                // If the new active page is 'Resume', animate the skill bars
+                if (targetPageName === 'Resume') {
+                    animateSkillBars();
+                }
+
+                // Scroll to the top of the page after switching
+                window.scrollTo(0, 0);
+            };
+
+            // This function animates the skill progress bars
+            const animateSkillBars = () => {
+                const skillProgressBars = document.querySelectorAll('.skill-progress-fill');
+                skillProgressBars.forEach(bar => {
+                    // First, reset the width to 0 to make sure the animation can run again
+                    bar.style.width = '0%';
+                    // Use a small timeout to let the browser update, then set the final width to trigger the CSS transition
+                    setTimeout(() => {
+                        bar.style.width = bar.dataset.progress + '%';
+                    }, 150);
+                });
+            };
+
+            // This function sets the color theme (light/dark)
+            const setTheme = (theme) => {
+                doc.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme); // Save the choice
+                if (theme === 'dark') {
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                } else {
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                }
+            };
+
+            // --- 3. ADD EVENT LISTENERS ---
+
+            // When a navigation link is clicked, run our navigation function
+            navigationLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    handlePageNavigation(link.dataset.navLink);
+                });
+            });
+
+            // When the sidebar button is clicked, toggle its 'active' class
+            sidebarBtn.addEventListener('click', () => { sidebar.classList.toggle('active'); });
+
+            // When the theme toggle button is clicked, switch the theme
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = doc.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                setTheme(newTheme);
+            });
+
+            // --- 4. INITIALIZE ON PAGE LOAD ---
+
+            // Set the initial theme based on what's saved in localStorage, or default to 'light'
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+
+            // Check which page is active on load and run skill animation if it's the resume page
+            const initialActivePage = document.querySelector('.article.active');
+            if (initialActivePage && initialActivePage.dataset.page === 'Resume') {
+                animateSkillBars();
+            }
+        });
+    </script>
+</body>
+
+</html>
